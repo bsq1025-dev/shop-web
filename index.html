@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国泰药店 - 您的健康守护者</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-animation-delay {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #059669, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .wave-bg {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2310b981' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: bottom;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .rotate-hover {
+            transition: transform 0.5s ease;
+        }
+        
+        .rotate-hover:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #10b981, transparent);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center float-animation">
+                        <i class="fas fa-clinic-medical text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">国泰药店</h1>
+                        <p class="text-xs text-gray-500">您的健康守护者</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-emerald-600 font-medium transition-colors">首页</a>
+                    <a href="#about" class="text-gray-700 hover:text-emerald-600 font-medium transition-colors">关于我们</a>
+                    <a href="#services" class="text-gray-700 hover:text-emerald-600 font-medium transition-colors">服务项目</a>
+                    <a href="#products" class="text-gray-700 hover:text-emerald-600 font-medium transition-colors">产品展示</a>
+                    <a href="#advantages" class="text-gray-700 hover:text-emerald-600 font-medium transition-colors">特色优势</a>
+                    <a href="#contact" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2.5 rounded-full font-medium transition-all btn-glow">联系我们</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">首页</a>
+                <a href="#about" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">关于我们</a>
+                <a href="#services" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">服务项目</a>
+                <a href="#products" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">产品展示</a>
+                <a href="#advantages" class="block text-gray-700 hover:text-emerald-600 font-medium py-2">特色优势</a>
+                <a href="#contact" class="block bg-emerald-500 text-white text-center px-6 py-3 rounded-full font-medium">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-bg relative overflow-hidden flex items-center">
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white/20 rounded-full float-animation"></div>
+        <div class="absolute top-40 right-20 w-32 h-32 bg-white/10 rounded-full float-animation-delay"></div>
+        <div class="absolute bottom-32 left-1/4 w-16 h-16 bg-white/15 rounded-full float-animation"></div>
+        <div class="absolute bottom-20 right-1/3 w-24 h-24 bg-white/10 rounded-full float-animation-delay"></div>
+        
+        <!-- Plus Signs -->
+        <div class="absolute top-1/4 left-1/5 text-white/20 text-6xl float-animation">
+            <i class="fas fa-plus"></i>
+        </div>
+        <div class="absolute bottom-1/3 right-1/4 text-white/15 text-8xl float-animation-delay">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white bounce-in">
+                    <div class="inline-flex items-center bg-white/20 rounded-full px-4 py-2 mb-6">
+                        <span class="w-2 h-2 bg-white rounded-full mr-2 pulse-dot"></span>
+                        <span class="text-sm">专业药房 · 贴心服务</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        您的健康<br>
+                        <span class="text-yellow-300">我们守护</span>
+                    </h1>
+                    <p class="text-xl text-white/90 mb-8 leading-relaxed">
+                        国泰药店，二十年专业品质保证。我们致力于为您提供最优质的药品和最贴心的健康服务，让每一位顾客都能享受到安心、放心的购药体验。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services" class="bg-white text-emerald-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-yellow-300 transition-all btn-glow">
+                            <i class="fas fa-search mr-2"></i>了解服务
+                        </a>
+                        <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-emerald-600 transition-all">
+                            <i class="fas fa-phone mr-2"></i>立即咨询
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/30">
+                        <div>
+                            <div class="text-4xl font-bold">20+</div>
+                            <div class="text-white/80 text-sm">年专业经验</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold">5000+</div>
+                            <div class="text-white/80 text-sm">药品品种</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold">10万+</div>
+                            <div class="text-white/80 text-sm">满意客户</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex justify-center">
+                    <div class="relative">
+                        <div class="w-96 h-96 bg-white/10 rounded-full flex items-center justify-center">
+                            <div class="w-80 h-80 bg-white/20 rounded-full flex items-center justify-center float-animation">
+                                <div class="w-64 h-64 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                                    <div class="text-center">
+                                        <i class="fas fa-clinic-medical text-8xl gradient-text mb-4"></i>
+                                        <p class="text-emerald-600 font-bold text-xl">国泰药店</p>
+                                        <p class="text-gray-500">专业 · 诚信 · 贴心</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Bottom -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#f9fafb"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">关于我们</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mt-3 mb-6">
+                    二十年<span class="gradient-text">专业品质</span>
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    我们始终坚持"专业、诚信、贴心"的经营理念，为每一位顾客提供最优质的医药健康服务
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-72 h-72 bg-emerald-100 rounded-3xl"></div>
+                        <div class="relative bg-white rounded-3xl shadow-2xl p-8">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl p-6 text-white text-center card-hover">
+                                    <i class="fas fa-user-md text-5xl mb-4"></i>
+                                    <div class="text-3xl font-bold">15</div>
+                                    <div class="text-sm opacity-90">专业药师</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl p-6 text-white text-center card-hover">
+                                    <i class="fas fa-award text-5xl mb-4"></i>
+                                    <div class="text-3xl font-bold">50+</div>
+                                    <div class="text-sm opacity-90">荣誉资质</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl p-6 text-white text-center card-hover">
+                                    <i class="fas fa-store text-5xl mb-4"></i>
+                                    <div class="text-3xl font-bold">8</div>
+                                    <div class="text-sm opacity-90">连锁门店</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl p-6 text-white text-center card-hover">
+                                    <i class="fas fa-clock text-5xl mb-4"></i>
+                                    <div class="text-3xl font-bold">24h</div>
+                                    <div class="text-sm opacity-90">全天服务</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">用心呵护您的健康</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        国泰药店成立于2004年，是一家集药品销售、健康咨询、社区服务于一体的综合性连锁药房。二十年来，我们始终秉持"以患者为中心"的服务理念，不断提升专业服务水平。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        我们拥有专业的药师团队，严格的药品质量管理体系，以及完善的售后服务。从处方药到非处方药，从保健品到医疗器械，我们为您提供全方位的健康保障。
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">GSP认证药房</h4>
+                                <p class="text-gray-600 text-sm">严格按照GSP标准管理药品</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">医保定点单位</h4>
+                                <p class="text-gray-600 text-sm">支持医保刷卡消费</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">专业药师咨询</h4>
+                                <p class="text-gray-600 text-sm">一对一用药指导服务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">服务项目</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mt-3 mb-6">
+                    我们的<span class="gradient-text">专业服务</span>
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    提供多元化的健康服务，满足您和家人的各种健康需求
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-prescription text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">处方药服务</h3>
+                        <p class="text-gray-600 mb-6">专业药师审核处方，提供用药指导，确保您的用药安全</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-heartbeat text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">健康检测</h3>
+                        <p class="text-gray-600 mb-6">免费测量血压、血糖、体重，建立个人健康档案</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-truck text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">送药上门</h3>
+                        <p class="text-gray-600 mb-6">城区范围内免费送药，让您足不出户享受便捷服务</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-user-md text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">用药咨询</h3>
+                        <p class="text-gray-600 mb-6">资深药师在线咨询，解答您的用药疑问</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-pills text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">中药调剂</h3>
+                        <p class="text-gray-600 mb-6">传统中药饮片、代煎服务，专业中医配方指导</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 shadow-lg border border-gray-100 card-hover h-full">
+                        <div class="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl flex items-center justify-center mb-6 rotate-hover">
+                            <i class="fas fa-calendar-check text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">会员专享</h3>
+                        <p class="text-gray-600 mb-6">积分兑换、会员折扣、专属健康服务</p>
+                        <a href="#" class="text-emerald-600 font-semibold inline-flex items-center hover:text-emerald-700 transition-colors">
+                            了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">产品展示</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mt-3 mb-6">
+                    热门<span class="gradient-text">健康产品</span>
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    精选优质药品和健康产品，为您的健康保驾护航
+                </p>
+            </div>
+            
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+                <button class="category-btn active px-6 py-3 rounded-full font-medium bg-emerald-500 text-white transition-all">全部产品</button>
+                <button class="category-btn px-6 py-3 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all">处方药</button>
+                <button class="category-btn px-6 py-3 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all">非处方药</button>
+                <button class="category-btn px-6 py-3 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all">保健品</button>
+                <button class="category-btn px-6 py-3 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all">医疗器械</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover group">
+                        <div class="relative h-56 bg-gradient-to-br from-emerald-50 to-blue-50 flex items-center justify-center">
+                            <i class="fas fa-capsules text-7xl text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                            <span class="absolute top-4 right-4 bg-emerald-500 text-white text-xs px-3 py-1 rounded-full">热销</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-emerald-500 font-medium">感冒用药</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1 mb-2">复方感冒灵颗粒</h3>
+                            <p class="text-gray-500 text-sm mb-4">疏风解表，清热解毒</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-2xl font-bold text-emerald-600">¥38.00</span>
+                                    <span class="text-gray-400 text-sm line-through ml-2">¥48.00</span>
+                                </div>
+                                <button class="w-10 h-10 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover group">
+                        <div class="relative h-56 bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center">
+                            <i class="fas fa-tablets text-7xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                            <span class="absolute top-4 right-4 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">新品</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-blue-500 font-medium">维生素</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1 mb-2">多种维生素片</h3>
+                            <p class="text-gray-500 text-sm mb-4">补充多种维生素矿物质</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-2xl font-bold text-emerald-600">¥128.00</span>
+                                    <span class="text-gray-400 text-sm line-through ml-2">¥168.00</span>
+                                </div>
+                                <button class="w-10 h-10 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover group">
+                        <div class="relative h-56 bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center">
+                            <i class="fas fa-heart text-7xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+                            <span class="absolute top-4 right-4 bg-purple-500 text-white text-xs px-3 py-1 rounded-full">推荐</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-purple-500 font-medium">心血管</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1 mb-2">丹参滴丸</h3>
+                            <p class="text-gray-500 text-sm mb-4">活血化瘀，理气止痛</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-2xl font-bold text-emerald-600">¥45.00</span>
+                                    <span class="text-gray-400 text-sm line-through ml-2">¥55.00</span>
+                                </div>
+                                <button class="w-10 h-10 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover group">
+                        <div class="relative h-56 bg-gradient-to-br from-orange-50 to-yellow-50 flex items-center justify-center">
+                            <i class="fas fa-procedures text-7xl text-orange-400 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-orange-500 font-medium">医疗器械</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1 mb-2">电子血压计</h3>
+                            <p class="text-gray-500 text-sm mb-4">精准测量，操作简单</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-2xl font-bold text-emerald-600">¥299.00</span>
+                                    <span class="text-gray-400 text-sm line-through ml-2">¥399.00</span>
+                                </div>
+                                <button class="w-10 h-10 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="#" class="inline-flex items-center bg-white border-2 border-emerald-500 text-emerald-600 px-8 py-4 rounded-full font-semibold hover:bg-emerald-500 hover:text-white transition-all">
+                    查看全部产品 <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">特色优势</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mt-3 mb-6">
+                    选择我们的<span class="gradient-text">理由</span>
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    我们用专业和诚信赢得您的信赖
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Advantage 1 -->
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full flex items-center justify-center mb-6 rotate-hover">
+                        <i class="fas fa-certificate text-4xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">品质保证</h3>
+                    <p class="text-gray-600">GSP认证企业，药品来源正规，质量有保障</p>
+                </div>
+                
+                <!-- Advantage 2 -->
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mb-6 rotate-hover">
+                        <i class="fas fa-users text-4xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">专业团队</h3>
+                    <p class="text-gray-600">资深药师坐堂，提供专业用药指导</p>
+                </div>
+                
+                <!-- Advantage 3 -->
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mb-6 rotate-hover">
+                        <i class="fas fa-star text-4xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">价格实惠</h3>
+                    <p class="text-gray-600">明码标价，会员专享，更多优惠活动</p>
+                </div>
+                
+                <!-- Advantage 4 -->
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 mx-auto bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mb-6 rotate-hover">
+                        <i class="fas fa-smile text-4xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">贴心服务</h3>
+                    <p class="text-gray-600">24小时服务，送药上门，售后无忧</p>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="mt-24 fade-in">
+                <div class="text-center mb-12">
+                    <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">客户评价</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mt-3">
+                        听听他们怎么说
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-3xl p-8 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"服务非常好，药师很专业，每次买药都能得到耐心的用药指导，让人很放心！"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-4">张</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">张女士</div>
+                                <div class="text-gray-500 text-sm">老顾客 · 5年</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-3xl p-8 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"药品齐全，价格实惠，还有送药上门服务，对我们老年人来说太方便了！"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">李</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">李先生</div>
+                                <div class="text-gray-500 text-sm">会员 · 3年</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-3xl p-8 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 flex">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"24小时服务真的很贴心，半夜不舒服也能买到药，国泰药店是真的为顾客着想！"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">王</div>
+                            <div>
+                                <div class="font-semibold text-gray-800">王先生</div>
+                                <div class="text-gray-500 text-sm">新顾客</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-emerald-500 font-semibold text-sm uppercase tracking-wider">联系我们</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mt-3 mb-6">
+                    随时为您<span class="gradient-text">服务</span>
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    有任何问题或需求，欢迎随时与我们联系
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">地址</h3>
+                                <p class="text-gray-600">市中心人民中路88号国泰大药房</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">电话</h3>
+                                <p class="text-gray-600">0123-4567890</p>
+                                <p class="text-gray-600">400-888-8888（免费热线）</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">邮箱</h3>
+                                <p class="text-gray-600">service@guotai-pharmacy.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">营业时间</h3>
+                                <p class="text-gray-600">24小时全天服务</p>
+                                <p class="text-gray-600">节假日无休</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-10">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">关注我们</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fab fa-weixin text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fab fa-weibo text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fas fa-video text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fab fa-qq text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-3xl p-8 shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">在线咨询</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">姓名</label>
+                                    <input type="text" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-emerald-500 transition-colors" placeholder="请输入您的姓名">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">电话</label>
+                                    <input type="tel" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-emerald-500 transition-colors" placeholder="请输入您的电话">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">邮箱</label>
+                                <input type="email" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-emerald-500 transition-colors" placeholder="请输入您的邮箱">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">咨询内容</label>
+                                <textarea rows="5" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-emerald-500 transition-colors resize-none" placeholder="请输入您想咨询的内容..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full gradient-bg text-white py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition-all btn-glow">
+                                <i class="fas fa-paper-plane mr-2"></i>提交咨询
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <i class="fas fa-clinic-medical text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">国泰药店</h3>
+                            <p class="text-gray-400 text-sm">您的健康守护者</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">二十年专业品质，我们始终用心呵护您和家人的健康。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-500 transition-colors">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-500 transition-colors">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-emerald-500 transition-colors">
+                            <i class="fas fa-video"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-emerald-400 transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-emerald-400 transition-colors">关于我们</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition-colors">服务项目</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-emerald-400 transition-colors">产品展示</a></li>
+                        <li><a href="#advantages" class="text-gray-400 hover:text-emerald-400 transition-colors">特色优势</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">服务项目</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">处方药服务</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">健康检测</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">送药上门</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">用药咨询</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">中药调剂</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系方式</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-emerald-400"></i>
+                            <span class="text-gray-400">人民中路88号</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-emerald-400"></i>
+                            <span class="text-gray-400">0123-4567890</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-emerald-400"></i>
+                            <span class="text-gray-400">service@guotai.com</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-emerald-400"></i>
+                            <span class="text-gray-400">24小时服务</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section-divider mb-8"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+                <p>&copy; 2024 国泰药店. 保留所有权利.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-emerald-400 transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">服务条款</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-14 h-14 gradient-bg text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:scale-110 z-50">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // Back to top
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // Category tabs
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-500', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+                btn.classList.add('bg-emerald-500', 'text-white');
+            });
+        });
+        
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('感谢您的咨询！我们会尽快与您联系。');
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
